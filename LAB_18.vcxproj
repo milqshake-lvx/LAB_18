@@ -21,7 +21,7 @@
   <PropertyGroup Label="Globals">
     <VCProjectVersion>18.0</VCProjectVersion>
     <Keyword>Win32Proj</Keyword>
-    <ProjectGuid>{22258569-0a42-4d58-88d2-5b4f5b7f222a}</ProjectGuid>
+    <ProjectGuid>{71DB9E19-5A72-440B-AD72-77005D0E25F9}</ProjectGuid>
     <RootNamespace>LAB15</RootNamespace>
     <WindowsTargetPlatformVersion>10.0</WindowsTargetPlatformVersion>
     <ProjectName>LAB_18</ProjectName>
