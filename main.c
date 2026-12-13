@@ -1,47 +1,78 @@
 #define _CRT_SECURE_NO_DEPRECATE
 #include <stdio.h>
 #include <locale.h>
-void write_file(char* fname);
+#include <math.h>
+
+#define A 0
+#define B 2
+
+int write_file(char* fname);
 double read_file_calc(char* fname);
+double func(double);
+
 
 int main() {
-	setlocale(LC_CTYPE, "RUS");
-
 	char fname[20] = "numbers.txt";
-	write_file(fname);
-	double res = read_file_calc(fname);
-	printf("Среднее арифметическое = %.1lf", res);
+	double h;
 
+	setlocale(LC_CTYPE, ".utf-8");
+
+
+	printf("Введи значение шага для x: ");
+	scanf("%lf", &h);
+
+	write_file(fname, h);
+
+	printf("Среднее арифметическое = %.1lf", read_file_calc(fname));
 
 	return 0;
 }
 
-void write_file(char* fname) {
+
+double func(double x) {
+	double res = pow(x, 3) + 3 * pow(x, 2) - 3 * sin(x);
+	return res;
+}
+
+
+int write_file(char* fname, double h) {
 	FILE* out;
+	double y;
+
 	puts("Создание файла");
+	printf("%8c%13c\n", 'x', 'y');
+	puts("------------------------------");
 	if ((out = fopen(fname, "w")) == NULL) {
 		printf("Ошибка открытия файла для записи");
-		return 0;
+		return -1;
 	}
-	fprintf(out, "%d %d %d %d", 5, 7, 8, 9);
+
+	for (double x = A; x <= B; x += h) {
+		y = func(x);
+		printf("%8.2lf %12.2lf\n", x, y);
+		fprintf(out, "%lf\n", y);
+	}
+
 	fclose(out);
-	return 1;
+	return 0;
 }
 
 double read_file_calc(char* fname) {
-	int a, sum = 0, n = 0;
+	double num, sum = 0;
+	int n = 0;
 	FILE* in;
+
 	puts("Открытие файла");
 	if ((in = fopen(fname, "rt")) == NULL) {
-		printf("Ошибка открытия файла для записи");
-		return 0;
+		printf("Ошибка открытия файла для чтения");
+		return -1;
 	}
 
-	while (!feof(in))
-	{
-		fscanf(in, "%i", &a);
-		sum += a;
+	while (fscanf(in, "%lf", &num) == 1) {
+		sum += num;
 		n++;
 	}
-	return sum / (double)n;
+
+	fclose(in);
+	return sum / n;
 }
